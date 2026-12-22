@@ -49,6 +49,7 @@ export default function Works() {
 
   function onKeyDown(event) {
     if (event.target.closest('a') || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (matchMedia('(max-width: 650px)').matches) return;
     let target;
     if (event.key === 'ArrowLeft') target = position.start - 1;
     else if (event.key === 'ArrowRight') target = position.start + 1;

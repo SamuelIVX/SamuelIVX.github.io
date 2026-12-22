@@ -23,6 +23,13 @@ Verified on Node `v26.15.1` / npm `11.21.3`:
 - `npm run build`: passed — index JS `318.43 kB` (`108.61 kB` gzip), lazy DotGrid JS `13.24 kB` (`5.48 kB` gzip),
   CSS `65.64 kB` (`25.79 kB` gzip).
 
+## CSS budget (unmet — blocks release clearance)
+
+Requirement 1 of the performance spec caps shipped CSS at 15 KiB gzip. The production build emits
+CSS at `25.79 kB` gzip, so the CSS budget is not met. No approved budget change or spec amendment
+exists for this overage; per the spec an unmet budget blocks release. This closeout is therefore
+incomplete on the CSS-budget criterion until an approved disposition is recorded.
+
 Phase-time notes from the original Node 24 closeout: CodeRabbit review findings were addressed locally before merge
 (unused CSS removed, Manrope weights made explicit, WebGL shader error disposal and context-loss handling added).
 Those phase-time counts are superseded by the closeout results above. Rollback remains restoring the previous

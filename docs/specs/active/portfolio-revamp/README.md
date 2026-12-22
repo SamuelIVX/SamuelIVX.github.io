@@ -1,6 +1,8 @@
 # Portfolio revamp spec set
 
-Status: **implemented and deployed** (closed out 2026-12-22). The specs landed in PR #285 (`102e9d3`); the revamp
+Status: **implemented and deployed** (closed out 2026-12-22), but **release clearance is incomplete**: the CSS budget
+(15 KiB gzip) is unmet at `25.79 kB` gzip and no approved budget change exists, so the spec blocks release on that
+criterion until an approved disposition is recorded. The specs landed in PR #285 (`102e9d3`); the revamp
 shipped through PR #286 (`4046df5`), PR #287 (`2a4018c`), and the design-engineering audit in PR #309 (`d265a7f`).
 Current verification is recorded in the
 [production closeout evidence](../../evidence/portfolio-revamp/README.md#production-closeout-2026-12-22).
