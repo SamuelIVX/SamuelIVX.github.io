@@ -1,24 +1,29 @@
-# Phase 06 Evidence: Final Integration & Review
+# Phase 06 Evidence: Final Integration & Release
 
-## Integration Checks
+## Release outcome
 
-All required gates pass locally under Node 24:
+The revamp was implemented and merged through PR #286 (`4046df5`), followed by PR #287 (`2a4018ce`) for preview
+images/favicon and legacy cleanup and PR #309 (`d265a7ff`) for design-engineering audit improvements. Production is
+served from the verified GitHub Pages artifact at https://samuelivx.github.io/. See the
+[production closeout](README.md#production-closeout-2026-12-22) for current verification.
 
-- `npm run lint`: 0 errors, 0 warnings.
-- `npm run test`: All 19 regression/unit tests pass cleanly, including JSDOM axe accessibility.
-- `npm run build`: Successfully generated production bundles with optimized gzip profiles.
-- `coderabbit review --agent`: Addressed all major/minor findings locally prior to PR. (Unused CSS deleted, Manrope weights specified explicitly, WebGL shaders properly disposed on error with a context-lost handler).
+The `.github/workflows/build.yml` contract:
 
-## Deploy Strategy & Workflow
+- removed the unused `VITE_EMAILJS_PUBLIC_KEY` environment variable;
+- requires the deploy job to use the exact `site-dist` artifact from the passing build job;
+- verifies the live domain returns HTTP 200 after publishing.
 
-The `.github/workflows/build.yml` contract has been updated:
+## Closeout checks (2026-12-22)
 
-- The unused `VITE_EMAILJS_PUBLIC_KEY` environment variable has been purged.
-- The `deploy` job inherently `needs: build` to succeed and uses the exact `site-dist` artifact from the test/build pipeline.
-- The final verification step curls the live domain until an `HTTP200` ensures successful rollout.
+Verified on Node `v26.15.1` / npm `11.21.3`:
 
-## PR Strategy
+- clean `npm ci`: passed with no engine warnings;
+- `npm run lint`: passed;
+- `npm test`: 6 test files, 20 tests passed (including jsdom axe accessibility);
+- `npm run build`: passed — index JS `318.43 kB` (`108.61 kB` gzip), lazy DotGrid JS `13.24 kB` (`5.48 kB` gzip),
+  CSS `65.64 kB` (`25.79 kB` gzip).
 
-- All Phase 00-05 commits have been successfully recorded locally.
-- A single comprehensive PR will encapsulate the entire revamp effort.
-- Rollback can be performed using the `prototype-sha256.json` snapshot and by restoring the state of the default branch prior to the Phase 00 commits.
+Phase-time notes from the original Node 24 closeout: CodeRabbit review findings were addressed locally before merge
+(unused CSS removed, Manrope weights made explicit, WebGL shader error disposal and context-loss handling added).
+Those phase-time counts are superseded by the closeout results above. Rollback remains restoring the previous
+deployed artifact or reverting the default branch to pre-revamp history.

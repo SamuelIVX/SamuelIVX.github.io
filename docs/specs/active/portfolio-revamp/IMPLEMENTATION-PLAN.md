@@ -1,8 +1,10 @@
 # Portfolio implementation plan and skill register
 
-This is the execution checklist, not completed implementation. Source currently remains the old live portfolio. The
-current prototype archive establishes approved appearance/content. Do not deploy or overwrite the live site as part of
-creating this plan.
+**Status: completed implementation checklist.** Phases 00–06 were implemented and merged through PR #285–#287 and
+refined in PR #309. Current verification is in the
+[production closeout evidence](../../evidence/portfolio-revamp/README.md#production-closeout-2026-12-22). The checked
+phases and phase-time Node/tool notes below are the historical execution record; the prototype archive remains the
+approved appearance/content reference.
 
 ## Skills available and when to use them
 
@@ -91,6 +93,5 @@ checklist.
 
 Run scoped tests per behavioral slice, full integrated checks after merges/material fixes. Use local ponytail-review as
 appropriate and CodeRabbit only at the existing selective gate (spec updates, substantial core/security edits,
-integrated major release). No commits/pushes/PR publication are performed by this planning task. Proposed commit: docs:
-specify approved portfolio revamp; body describes contracts, skill register, durable reference and unimplemented quality
-gates, with Co-authored-by: Codex <noreply@openai.com>.
+integrated major release). Spec authoring and implementation are complete; retain this plan as the execution record
+and use the evidence closeout for current verification results.
