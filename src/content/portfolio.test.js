@@ -6,7 +6,7 @@ describe('Portfolio Content Module', () => {
     expect(personal.name).toBe('Samuel Hernandez Balderas');
     expect(getFooterText()).toContain('Samuel Hernandez Balderas');
     
-    expect(projects.length).toBe(4);
+    expect(projects.length).toBe(6);
     expect(projects[0].name).toBe('Interleave');
     expect(projects[0].source).toBe('https://github.com/SamuelIVX/interleave');
     expect(projects[1].name).toBe('PayCore');
@@ -17,6 +17,13 @@ describe('Portfolio Content Module', () => {
     expect(projects[2].source).toBe('https://github.com/SamuelIVX/clarify');
     expect(projects[3].name).toBe('FoodSense');
     expect(projects[3].source).toBe('https://github.com/SamuelIVX/FoodSense');
+    expect(projects[4].name).toBe('DeltaBase');
+    expect(projects[4].demo).toBe('https://deltabase-finance.vercel.app/');
+    expect(projects[4].source).toBe('https://github.com/SamuelIVX/Deltabase');
+    expect(projects[4].image).toBe('/projects/deltabase.jpg');
+    expect(projects[5].name).toBe('Probabilistic Sketches');
+    expect(projects[5].source).toBe('https://github.com/SamuelIVX/probabilistic-sketches');
+    expect(projects[5].image).toBe('/projects/probabilistic-sketches.jpg');
   });
 
   it('experiencesRetainResumeBulletsAndFullDates', () => {

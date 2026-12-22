@@ -48,7 +48,7 @@ essential shell is ready. Bound device pixel ratio (maximum 1.5 recommended), to
 when dense grid exceeds measured limits, use a static grid rather than silently changing the approved dot spacing. Show
 no WebGL work when unsupported/reduced motion and respect save-data with a static fallback.
 
-Optimize three supplied project previews with responsive dimensions and explicit width/height; lazy load below-fold
+Optimize supplied project previews at the card ratio with responsive dimensions and explicit width/height; lazy load below-fold
 images, avoid data-base64 bulk, preserve informative alt. Self-host a licensed Latin-subset Manrope WOFF2 (variable or
 only used weights), font-display swap and at most one critical preload. Preserve font license. Keep SVG icons inline,
 resume fetched only on request, no tutorial 3D models. Do not preload every asset.

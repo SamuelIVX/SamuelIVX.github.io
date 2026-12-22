@@ -49,6 +49,7 @@ export default function Works() {
 
   function onKeyDown(event) {
     if (event.target.closest('a') || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (matchMedia('(max-width: 650px)').matches) return;
     let target;
     if (event.key === 'ArrowLeft') target = position.start - 1;
     else if (event.key === 'ArrowRight') target = position.start + 1;
@@ -79,7 +80,7 @@ export default function Works() {
             <article className="project-slide" key={project.repo} aria-label={`${project.name}, project ${index + 1} of ${projects.length}`}>
               <div className="project-card">
                 <div className="project-visual">
-                  {project.image ? <img src={project.image} alt={`${project.name} preview`} width="1400" height="840" loading="lazy" /> : <Schedule />}
+                  {project.image ? <img src={project.image} alt={`${project.name} preview`} width="1400" height="875" loading="lazy" /> : <Schedule />}
                 </div>
                 <div className="project-copy">
                   <p className="eyebrow">{project.kind}</p>
