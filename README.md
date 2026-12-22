@@ -8,10 +8,10 @@ repository.
 
 ## Copyright and distribution
 
-Copyright (c) 2026 Samuel Hernandez Balderas. All rights reserved.
+Copyright (c) 2026 Samuel Hernandez Balderas.
 
 The original code and content written for this website are distributed under the
-MIT License. Certain UI elements incorporate third-party open-source components,
+[MIT License](LICENSE). Certain UI elements incorporate third-party open-source components,
 including canvas background routines adapted from React Bits under the MIT +
 Commons Clause License. For complete terms and third-party notices, refer to
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
