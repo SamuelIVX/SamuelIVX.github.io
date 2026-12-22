@@ -22,8 +22,8 @@ visible.
 
 ## Requirements
 
-1. WHEN projects are browsed, THE SYSTEM SHALL show one manual native scroll-snap row with three cards above 1100px, two
-   at 651–1100px, and one at 650px or below.
+1. WHEN projects are browsed, THE SYSTEM SHALL show one manual native scroll-snap row above 650px with three cards above
+   1100px and two at 651–1100px. At 650px or below project cards stack in one column with no carousel controls.
 2. WHEN a carousel control or keyboard command is used, THE SYSTEM SHALL update bounded position, preserve focus and
    support native touch/trackpad scrolling without a visible range count.
 3. WHEN an experience is selected, THE SYSTEM SHALL show its complete content in one linked tabpanel with desktop

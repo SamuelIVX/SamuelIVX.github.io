@@ -4,7 +4,7 @@
 
 The revamp was implemented and merged through PR #286 (`4046df5`), followed by PR #287 (`2a4018ce`) for preview
 images/favicon and legacy cleanup and PR #309 (`d265a7ff`) for design-engineering audit improvements. Production is
-served from the verified GitHub Pages artifact at https://samuelivx.github.io/. See the
+served from the verified GitHub Pages artifact at <https://samuelivx.github.io/>. See the
 [production closeout](README.md#production-closeout-2026-12-22) for current verification.
 
 The `.github/workflows/build.yml` contract:
