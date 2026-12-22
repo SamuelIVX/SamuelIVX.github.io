@@ -37,7 +37,7 @@ checks are not completion claims.
 ## Decisions and limits
 
 Retain React/Vite/JavaScript and GitHub Pages; avoid an unnecessary framework rewrite, backend, CMS or visitor tracking.
-Contact is mailto. One static content module owns four projects, six experiences and three awards. Dark is first-visit
+Contact is mailto. One static content module owns six projects, six experiences and three awards. Dark is first-visit
 default; saved light/dark preference persists. DotGrid is interactive and rests when idle; PatternWaves and alternative
 layout studies do not ship. Release targets are WCAG AA, documented lab performance budgets, dependency triage, a tested
 static CSP and verified artifact deployment. GitHub Pages response-header limitations remain explicit.

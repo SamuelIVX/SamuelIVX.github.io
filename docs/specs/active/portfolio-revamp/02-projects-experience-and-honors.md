@@ -33,7 +33,7 @@ visible.
 
 ## Acceptance Criteria
 
-Arrow/dot controls, Home/End and keyboard focus work with fixtures of 0/1/4/8 projects; no negative ranges or
+Arrow/dot controls, Home/End and keyboard focus work with fixtures of 0/1/4/6/8 projects; no negative ranges or
 missing-card access, empty state has no controls. Left/right keys do not trigger prototype shortcuts. Six roles support
 Up/Down on desktop, Left/Right on compact screens, wrapping and Home/End; rapid changes never create multiple panels.
 Left selectors omit dates, panel retains dates; all AWS bullets match resume. Desktop columns stretch to equal height;

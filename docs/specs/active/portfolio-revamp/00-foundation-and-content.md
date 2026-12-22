@@ -25,7 +25,7 @@ production quality.
 
 1. WHEN implementation starts, THE SYSTEM SHALL install from the committed lockfile with a supported Node release
    matching the CI major and satisfying all package engine requirements.
-2. WHEN portfolio content is rendered, THE SYSTEM SHALL use one static content module with the approved four projects,
+2. WHEN portfolio content is rendered, THE SYSTEM SHALL use one static content module with the approved six projects,
    six experiences and three honors from the preserved reference.
 3. WHEN dependencies are selected, THE SYSTEM SHALL retain React/Vite and justify each runtime import; no prototype
    alias, vendor directory or scratch path shall be required.
@@ -47,8 +47,9 @@ one owner. Avoid generic registries/context providers for local selection state.
 attribution and a readable local-patch summary.
 
 Content: @samhb; Samuel Hernandez Balderas; Software engineer & web developer.; school/hobbies in About including gym.
-Hero summary distinct from About. Projects in order Interleave, PayCore, Clarify, FoodSense; source
-`https://github.com/SamuelIVX/<repo>`; only supplied PayCore/Clarify demo URLs. Experience order and full bullet copy
+Hero summary distinct from About. Projects in order Interleave, PayCore, Clarify, FoodSense, DeltaBase,
+Probabilistic Sketches; source `https://github.com/SamuelIVX/<repo>`; only supplied PayCore, Clarify and DeltaBase
+demo URLs. Experience order and full bullet copy
 follow archive content.js; AWS company label Amazon Web Services, full dates in panel only. Honors order Amazon Future
 Engineer ($40,000, April 2023, one of 400 nationwide, paid CS internship after freshman year), Meringoff MVP ($1,000,
 June 2023, one of two student finalists), SparkYouth NYC ($1,160, June 2023, approximately 50 nationwide). Preserve

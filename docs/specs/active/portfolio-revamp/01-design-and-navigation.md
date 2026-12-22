@@ -22,7 +22,8 @@ Page remains fluid at all widths; user controls stay reachable and section links
 ## Requirements
 
 1. WHEN the page first opens, THE SYSTEM SHALL show a viewport-height intro beneath the sticky header with Hello World,
-   I'm..., three aligned name lines, one-line profession and distinct summary, plus Explore my work and Resume.
+   I'm..., Samuel Hernandez above a centered Balderas. on two lines, one-line profession and distinct summary, plus
+   Explore my work and Resume.
 2. WHEN visitors scroll, THE SYSTEM SHALL present About, Projects, Experience, Honors and Contact in that order and
    highlight the corresponding navigation link.
 3. WHEN the viewport narrows, THE SYSTEM SHALL adapt without horizontal page overflow, clipping or inaccessible
@@ -33,7 +34,7 @@ Page remains fluid at all widths; user controls stay reachable and section links
 ## Acceptance Criteria
 
 At 320/390/651/768/1024/1440/2560px, no page overflow; introduction plus header fills at least first viewport,
-greeting/name lines and section mini/main titles share a left edge. Five nav anchors update aria-current=location.
+greeting, first name line and section mini/main titles share a left edge while Balderas centers beneath. Five nav anchors update aria-current=location.
 Mobile menu supports Escape/close/focus return. Replay intro and carousel count are absent; all four
 social/theme/control gaps remain consistent where visible.
 
