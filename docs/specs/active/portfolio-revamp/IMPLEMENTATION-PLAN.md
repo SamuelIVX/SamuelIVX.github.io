@@ -1,7 +1,6 @@
 # Portfolio implementation plan and skill register
 
-**Status: completed implementation checklist.** Phases 00–06 were implemented and merged through PR #285–#287 and
-refined in PR #309. Current verification is in the
+**Status: implementation checklist complete; release checklist incomplete.** Phases 00–06 were implemented and merged through PR #285–#287 and refined in PR #309. The CSS budget (25.79 kB gzip vs 15 KiB cap) remains unmet with no approved amendment, so release clearance is incomplete. Current verification is in the
 [production closeout evidence](../../evidence/portfolio-revamp/README.md#production-closeout-2026-12-22). The checked
 phases and phase-time Node/tool notes below are the historical execution record; the prototype archive remains the
 approved appearance/content reference.
