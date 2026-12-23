@@ -630,13 +630,6 @@ const DotGrid = ({
       resize();
       wake();
     };
-    const onContextRestored = event => {
-      event.preventDefault();
-      initGL();
-      visible = true;
-      resize();
-      wake();
-    };
     canvas.addEventListener('webglcontextlost', onContextLost, false);
     canvas.addEventListener('webglcontextrestored', onContextRestored, false);
 
