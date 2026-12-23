@@ -189,58 +189,78 @@ const DotGrid = ({
     const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false });
     if (!gl) return;
 
-    const program = gl.createProgram();
-    const vs = compile(gl, gl.VERTEX_SHADER, VERTEX);
-    const fsShader = compile(gl, gl.FRAGMENT_SHADER, FRAGMENT);
-    if (!vs || !fsShader) {
-      if (vs) gl.deleteShader(vs);
-      if (fsShader) gl.deleteShader(fsShader);
-      gl.deleteProgram(program);
-      return;
-    }
-    gl.attachShader(program, vs);
-    gl.attachShader(program, fsShader);
-    gl.linkProgram(program);
-    gl.deleteShader(vs);
-    gl.deleteShader(fsShader);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      console.error(gl.getProgramInfoLog(program));
-      gl.deleteProgram(program);
-      return;
-    }
-
+    let program = null;
+    let vao = null;
+    let cornerBuffer = null;
+    let instanceBuffer = null;
     const uniforms = {};
-    for (const name of [
-      'uResolution',
-      'uSize',
-      'uSwell',
-      'uStretch',
-      'uGlow',
-      'uBase',
-      'uActive',
-      'uOpacity',
-      'uFade',
-      'uShape'
-    ]) {
-      uniforms[name] = gl.getUniformLocation(program, name);
-    }
 
-    const vao = gl.createVertexArray();
-    gl.bindVertexArray(vao);
-    const cornerBuffer = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, cornerBuffer);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0);
-    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    const instanceBuffer = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, instanceBuffer);
-    gl.enableVertexAttribArray(1);
-    gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 24, 0);
-    gl.vertexAttribDivisor(1, 1);
-    gl.enableVertexAttribArray(2);
-    gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 24, 16);
-    gl.vertexAttribDivisor(2, 1);
-    gl.bindVertexArray(null);
+    const initGL = () => {
+      // Restoring a lost WebGL context invalidates every GL object, so rebuild them.
+      if (program) gl.deleteProgram(program);
+      if (vao) gl.deleteVertexArray(vao);
+      if (cornerBuffer) gl.deleteBuffer(cornerBuffer);
+      if (instanceBuffer) gl.deleteBuffer(instanceBuffer);
+
+      const vs = compile(gl, gl.VERTEX_SHADER, VERTEX);
+      const fsShader = compile(gl, gl.FRAGMENT_SHADER, FRAGMENT);
+      if (!vs) {
+        console.error('[DotGrid] WebGL vertex shader compile failed — ambient grid disabled');
+        program = null;
+        return;
+      }
+      if (!fsShader) {
+        console.error('[DotGrid] WebGL fragment shader compile failed — ambient grid disabled');
+        program = null;
+        return;
+      }
+      program = gl.createProgram();
+      gl.attachShader(program, vs);
+      gl.attachShader(program, fsShader);
+      gl.linkProgram(program);
+      gl.deleteShader(vs);
+      gl.deleteShader(fsShader);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        console.error('[DotGrid] WebGL program link failed — ambient grid disabled', gl.getProgramInfoLog(program));
+        gl.deleteProgram(program);
+        program = null;
+        return;
+      }
+
+      for (const name of [
+        'uResolution',
+        'uSize',
+        'uSwell',
+        'uStretch',
+        'uGlow',
+        'uBase',
+        'uActive',
+        'uOpacity',
+        'uFade',
+        'uShape'
+      ]) {
+        uniforms[name] = gl.getUniformLocation(program, name);
+      }
+
+      vao = gl.createVertexArray();
+      gl.bindVertexArray(vao);
+      cornerBuffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, cornerBuffer);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0);
+      gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      instanceBuffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, instanceBuffer);
+      gl.enableVertexAttribArray(1);
+      gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 24, 0);
+      gl.vertexAttribDivisor(1, 1);
+      gl.enableVertexAttribArray(2);
+      gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 24, 16);
+      gl.vertexAttribDivisor(2, 1);
+      gl.bindVertexArray(null);
+    };
+
+    initGL();
 
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
     let reduced = motionPreference.matches;
@@ -258,6 +278,7 @@ const DotGrid = ({
     const shocks = [];
     let introStart = settingsRef.current.intro && !reduced ? -1 : null;
     let visible = true;
+    let contextLost = false;
     let raf = 0;
     let last = 0;
 
@@ -452,6 +473,7 @@ const DotGrid = ({
     };
 
     const render = now => {
+      if (!program) return;
       const s = settingsRef.current;
       const radius = Math.max(1, s.proximity);
       const introAge = introStart === null ? Infinity : introStart < 0 ? 0 : (now - introStart) / 1000;
@@ -535,7 +557,7 @@ const DotGrid = ({
     };
 
     const wake = () => {
-      if (raf || settingsRef.current.paused || !visible) return;
+      if (raf || settingsRef.current.paused || !visible || contextLost) return;
       last = performance.now();
       raf = requestAnimationFrame(frame);
     };
@@ -599,9 +621,17 @@ const DotGrid = ({
       event.preventDefault();
       cancelAnimationFrame(raf);
       raf = 0;
-      visible = false;
+      contextLost = true;
+    };
+    const onContextRestored = event => {
+      event.preventDefault();
+      initGL();
+      contextLost = false;
+      resize();
+      wake();
     };
     canvas.addEventListener('webglcontextlost', onContextLost, false);
+    canvas.addEventListener('webglcontextrestored', onContextRestored, false);
 
     const resizeObserver = new ResizeObserver(() => {
       resize();
@@ -660,12 +690,13 @@ const DotGrid = ({
       window.removeEventListener('pointerout', onOut);
       window.removeEventListener('blur', onLeave);
       canvas.removeEventListener('webglcontextlost', onContextLost, false);
+      canvas.removeEventListener('webglcontextrestored', onContextRestored, false);
       document.removeEventListener('visibilitychange', onVisibility);
       motionPreference.removeEventListener('change', onMotionPreference);
-      gl.deleteBuffer(cornerBuffer);
-      gl.deleteBuffer(instanceBuffer);
-      gl.deleteVertexArray(vao);
-      gl.deleteProgram(program);
+      if (program) gl.deleteProgram(program);
+      if (vao) gl.deleteVertexArray(vao);
+      if (cornerBuffer) gl.deleteBuffer(cornerBuffer);
+      if (instanceBuffer) gl.deleteBuffer(instanceBuffer);
       engineRef.current = null;
     };
   }, []);
