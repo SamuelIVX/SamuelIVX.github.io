@@ -5,6 +5,7 @@ export const personal = {
   email: 'samuel05.hb@gmail.com',
   linkedin: 'https://www.linkedin.com/in/samuelhb/',
   github: 'https://github.com/SamuelIVX',
+  resume: '/assets/resume.pdf',
   heroSummary: 'I build clean, reliable software focusing on full-stack development and scalable systems.',
   about: 'I am a computer science student with a strong interest in software engineering and web development. Outside of school, my hobbies include working out at the gym, building PCs, and diving deep into new technologies.'
 };
