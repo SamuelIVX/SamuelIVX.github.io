@@ -17,13 +17,16 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
-      - name: Link Checker
-        id: lychee
+      - name: Link Checker (repo Markdown)
+        id: lychee-repo
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8
         with:
-          args: --verbose --no-progress './**/*.md' './**/*.html'
+          args: --verbose --no-progress --exclude https://www.linkedin.com --exclude https://github.com './**/*.md'
           fail: false
 
-      - name: Comment broken links on PR
-        if: steps.lychee.outputs.exit_code != 0
-        run: echo "::warning::Broken links detected — see lychee output above. This check is report-only and will not block merges."
+      - name: Link Checker (deployed HTML)
+        id: lychee-deployed
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8
+        with:
+          args: --verbose --no-progress --base https://SamuelIVX.github.io --exclude https://www.linkedin.com --exclude https://github.com './**/*.html'
+          fail: false

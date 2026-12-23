@@ -13,19 +13,19 @@ SKILL.md and relevant references, rather than treating this table as a replaceme
 
 | Skill | Phase | Responsibility |
 | --- | --- | --- |
-| [ponytail](/Users/samuelhernandez/.agents/skills/ponytail/SKILL.md) | Every phase | Smallest coherent change; avoid speculative dependencies, tests at behavioral seams. |
-| [frontend-design](/Users/samuelhernandez/.agents/skills/frontend-design/SKILL.md) | 01,02,03 | Preserve approved B hierarchy, color tokens, restraint and alignment. |
-| [vercel-react-best-practices](/Users/samuelhernandez/.agents/skills/vercel-react-best-practices/SKILL.md) | 00–04 | React client rendering, imports, local state and lazy decorative loading; apply only rules relevant to this Vite SPA. |
-| [codebase-design](/Users/samuelhernandez/.agents/skills/codebase-design/SKILL.md) | 00 | Small public interfaces, one owner per behavior; no speculative abstractions. |
-| [refactor](/Users/samuelhernandez/.agents/skills/refactor/SKILL.md) | 00 and extraction passes | Characterize preserved behavior and extract incrementally; distinguish intentional redesign from behavior-preserving cleanup. |
-| [performance](/Users/samuelhernandez/.agents/skills/performance/SKILL.md) | 04 | Measure loading, assets, runtime and GPU cost before/after; enforce proposed budgets. |
-| [owasp-security](/Users/samuelhernandez/.agents/skills/owasp-security/SKILL.md) | 05 | Review actual static-site inputs/sinks, CSP, exposed values and safe external navigation. |
-| [dependency-scanning](/Users/samuelhernandez/.agents/skills/dependency-scanning/SKILL.md) | 00 triage; 05 | Audit installed/locked dependencies and copied-source licenses; report reachability and dispositions, no blind force remediation. |
-| [web-design-guidelines](/Users/samuelhernandez/.agents/skills/web-design-guidelines/SKILL.md) | 01;06 | Fetch current guidelines; verify semantic HTML, keyboard, contrast, readable responsive layouts. |
-| [webapp-testing](/Users/samuelhernandez/.agents/skills/webapp-testing/SKILL.md) | 02–06 | Run real browser controls, screenshots, motion/fallback and release smoke checks. |
-| [doc-coauthoring](/Users/samuelhernandez/.agents/skills/doc-coauthoring/SKILL.md) | Spec updates and handoff | Keep contracts, reader assumptions and evidence consistent with final implementation. |
-| [ponytail-review](/Users/samuelhernandez/.agents/skills/ponytail-review/SKILL.md) | Each implementation slice | Local connected-code correctness and scope review; does not replace required CodeRabbit. |
-| [code-review](/Users/samuelhernandez/.agents/skills/code-review/SKILL.md) | Spec update; substantial/security slices; final integrated gate | Run actual CodeRabbit within the selective gate; retain analyzed completion output and fix material findings. |
+| ponytail | Every phase | Smallest coherent change; avoid speculative dependencies, tests at behavioral seams. |
+| frontend-design | 01,02,03 | Preserve approved B hierarchy, color tokens, restraint and alignment. |
+| vercel-react-best-practices | 00–04 | React client rendering, imports, local state and lazy decorative loading; apply only rules relevant to this Vite SPA. |
+| codebase-design | 00 | Small public interfaces, one owner per behavior; no speculative abstractions. |
+| refactor | 00 and extraction passes | Characterize preserved behavior and extract incrementally; distinguish intentional redesign from behavior-preserving cleanup. |
+| performance | 04 | Measure loading, assets, runtime and GPU cost before/after; enforce proposed budgets. |
+| owasp-security | 05 | Review actual static-site inputs/sinks, CSP, exposed values and safe external navigation. |
+| dependency-scanning | 00 triage; 05 | Audit installed/locked dependencies and copied-source licenses; report reachability and dispositions, no blind force remediation. |
+| web-design-guidelines | 01;06 | Fetch current guidelines; verify semantic HTML, keyboard, contrast, readable responsive layouts. |
+| webapp-testing | 02–06 | Run real browser controls, screenshots, motion/fallback and release smoke checks. |
+| doc-coauthoring | Spec updates and handoff | Keep contracts, reader assumptions and evidence consistent with final implementation. |
+| ponytail-review | Each implementation slice | Local connected-code correctness and scope review; does not replace required CodeRabbit. |
+| code-review | Spec update; substantial/security slices; final integrated gate | Run actual CodeRabbit within the selective gate; retain analyzed completion output and fix material findings. |
 
 Conditional skills already installed: tdd for an explicitly chosen test-first loop (confirm test seams before writing
 tests); diagnosing-bugs for reproducible failures/performance regressions; threat-modeling if the static threat surface
