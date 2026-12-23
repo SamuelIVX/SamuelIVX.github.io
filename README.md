@@ -6,6 +6,16 @@ software engineering projects, experience, and background.
 If you find this project interesting, feel free to leave a star on the
 repository.
 
+## Stack
+
+- React 18, Vite 7, JSX
+- Tailwind 4 (CSS)
+- Motion (animation)
+- Vitest 5 + Testing Library + jest-axe (unit tests)
+- Playwright (end-to-end tests)
+- ESLint 9 flat config (lint)
+- GitHub Pages (deployment)
+
 ## Development
 
 Install dependencies:
@@ -30,6 +40,39 @@ first (a one-time step per machine):
 npx playwright install --with-deps chromium webkit
 npm run test:e2e
 ```
+
+## Structure
+
+```
+src/
+  components/   UI components (Hero, Works, Navbar, Experience, Honors, About, Contact, Footer, canvas/DotGrid)
+  content/      portfolio.js — single source of truth for projects, experience, honors, contact
+  canvas/       DotGrid WebGL2 background renderer
+  ui/           Shared UI primitives (Icon, External, etc.)
+public/
+  resume.pdf    Canonical resume PDF
+  projects/     Project thumbnail images
+docs/specs/     Archived revamp specs and evidence
+```
+
+## Specs & Evidence
+
+Completed revamp specs are archived at
+`docs/specs/archive/portfolio-revamp/`. Phase A release correctness gates
+(PR #345–#347) are merged. Remaining remediation work (Phases B–D) is tracked
+in the repo's remediation plan.
+
+## Deployment
+
+Deploys to GitHub Pages via the `build.yml` workflow on pushes to `main`. The
+build job runs ESLint, Vitest, and Vite build before publishing. A deployed
+revision smoke check verifies the published `revision.txt` matches the source
+commit SHA.
+
+## Known Limitations
+
+- CSS bundle is ~25.8 kB gzip, above the 15 KiB budget target (no approved amendment yet).
+- DotGrid WebGL2 canvas falls back gracefully if WebGL context is lost or unavailable.
 
 ## Copyright and distribution
 
