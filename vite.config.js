@@ -8,5 +8,6 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: "./src/setupTests.jsx",
+    exclude: ["**/node_modules/**", "**/dist/**", "**/cypress/**", "**/playwright/**", "tests/e2e/**"],
   },
 });

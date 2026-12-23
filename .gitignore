@@ -27,3 +27,8 @@ dist-ssr
 .env
 .env.local
 .env.*.local
+
+# Playwright / test artifacts (do not commit)
+playwright-report/
+test-results/
+playwright/.cache/
