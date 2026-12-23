@@ -14,7 +14,7 @@ describe("portfolio content integrity", () => {
     expect(personal.email).toMatch(/^.+@.+\..+$/);
     expect(personal.github).toMatch(/^https:\/\/github\.com\/.+/);
     expect(personal.linkedin).toMatch(/^https:\/\/www\.linkedin\.com\/in\/.+\/?$/);
-    expect(personal.resume).toMatch(/^\/assets\/resume\.pdf$/);
+    expect(personal.resume).toMatch(/^\/resume\.pdf$/);
   });
 
   it("projects have unique repo keys", () => {
@@ -60,7 +60,11 @@ describe("portfolio content integrity", () => {
     }
   });
 
-  it("resume PDF exists in public/", () => {
-    expect(fs.existsSync(path.join(publicDir, personal.resume))).toBe(true);
+  it("canonical resume PDF exists in public/", () => {
+    expect(fs.existsSync(path.join(publicDir, "resume.pdf"))).toBe(true);
+  });
+
+  it("canonical resume is referenced in personal config", () => {
+    expect(personal.resume).toBe("/resume.pdf");
   });
 });
