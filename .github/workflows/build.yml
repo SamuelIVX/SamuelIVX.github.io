@@ -37,8 +37,18 @@ jobs:
             - name: Test
               run: npm run test
 
+            - name: Lint
+              run: npm run lint
+
             - name: Build
               run: npm run build
+
+            - name: Record build revision
+              if: github.event_name == 'push'
+              run: |
+                if [ -n "${GITHUB_SHA}" ]; then
+                  echo "${GITHUB_SHA}" > dist/revision.txt
+                fi
 
             - name: Upload Build Artifact
               uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
@@ -73,3 +83,17 @@ jobs:
                   curl --fail --silent --show-error --location \
                     --retry 10 --retry-all-errors --retry-delay 10 \
                     https://samuelivx.github.io/ > /dev/null
+                  if [ -n "${GITHUB_SHA}" ]; then
+                    for attempt in $(seq 1 10); do
+                      deployed=$(curl --silent --show-error --location \
+                        https://samuelivx.github.io/revision.txt 2>/dev/null || true)
+                      if [ "${deployed}" = "${GITHUB_SHA}" ]; then
+                        echo "Deployed revision ${deployed} matches expected ${GITHUB_SHA}"
+                        exit 0
+                      fi
+                      echo "Waiting for deployed revision to match ${GITHUB_SHA} (attempt ${attempt}/10)"
+                      sleep 10
+                    done
+                    echo "Deployed revision did not match expected ${GITHUB_SHA}" >&2
+                    exit 1
+                  fi

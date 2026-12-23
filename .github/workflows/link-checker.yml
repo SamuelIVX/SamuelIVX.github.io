@@ -21,9 +21,4 @@ jobs:
         id: lychee
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8
         with:
-          args: --verbose --no-progress './**/*.md' './**/*.html'
-          fail: false
-
-      - name: Comment broken links on PR
-        if: steps.lychee.outputs.exit_code != 0
-        run: echo "::warning::Broken links detected — see lychee output above. This check is report-only and will not block merges."
+          args: --verbose --no-progress --fail --exclude https://www.linkedin.com --exclude https://github.com './**/*.md' './**/*.html'
