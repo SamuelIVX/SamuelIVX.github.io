@@ -41,38 +41,13 @@ npx playwright install --with-deps chromium webkit
 npm run test:e2e
 ```
 
-## Structure
+## Operational Quality (Phase D)
 
-```text
-src/
-  components/   UI components (Hero, Works, Navbar, Experience, Honors, About, Contact, Footer, canvas/DotGrid)
-  content/      portfolio.js — single source of truth for projects, experience, honors, contact
-  components/canvas/   DotGrid WebGL2 background renderer
-  components/ui/   Shared UI primitives (Icon, External, etc.)
-public/
-  resume.pdf    Canonical resume PDF
-  projects/     Project thumbnail images
-docs/specs/     Archived revamp specs and evidence
-```
-
-## Specs & Evidence
-
-Completed revamp specs are archived at
-`docs/specs/archive/portfolio-revamp/`. Phase A release correctness gates
-(PR #345–#347) are merged. Remaining remediation work (Phases B–D) is tracked
-in the repo's remediation plan.
-
-## Deployment
-
-Deploys to GitHub Pages via the `build.yml` workflow on pushes to `main`. The
-build job runs ESLint, Vitest, and Vite build before publishing. A deployed
-revision smoke check verifies the published `revision.txt` matches the source
-commit SHA.
-
-## Known Limitations
-
-- CSS bundle is ~25.8 kB gzip, above the 15 KiB budget target (no approved amendment yet).
-- DotGrid WebGL2 canvas falls back gracefully if WebGL context is lost or unavailable.
+- **Browser/AT matrix:** Chromium/Firefox/Safari desktop, iOS Safari, Android Chrome; AT: NVDA/VoiceOver/TalkBack. Rerun per release.
+- **Dependency/security health:** Renovate/Dependabot as configured; OSV alerts, gitleaks, CodeQL, dependency-review, SBOS; triage by reachability/severity.
+- **Content accuracy:** Review dates, links, resume, claims before each update (owner: Sam).
+- **Evidence tied to SHAs:** Regenerate spec/evidence per change; record commit SHA/URLs; keep archive current.
+- **Reassessment:** Reassess optional SEO/PWA/static fallback items against traffic/discoverability needs; annual/quarterly review.
 
 ## Copyright and distribution
 
