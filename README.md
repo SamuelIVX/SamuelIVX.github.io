@@ -59,8 +59,8 @@ docs/specs/     Archived revamp specs and evidence
 
 Completed revamp specs are archived at
 `docs/specs/archive/portfolio-revamp/`. Phase A release correctness gates
-(PR #345–#347) are merged. Remaining remediation work (Phases B–D) is tracked
-in the repo's remediation plan.
+(PR #345–#347) are merged. Phase B remediation merged through PR #348.
+Remaining remediation work (Phases C–D) is tracked in the repo's remediation plan.
 
 ## Deployment
 
@@ -73,6 +73,19 @@ commit SHA.
 
 - CSS bundle is ~25.8 kB gzip, above the 15 KiB budget target (no approved amendment yet).
 - DotGrid WebGL2 canvas falls back gracefully if WebGL context is lost or unavailable.
+
+## Performance
+
+Baseline (production build, gzip):
+- CSS: ~25.8 kB (target: 15 KiB — over budget, no approved amendment yet)
+- JS: ~109 kB
+- Images: project thumbnails served with responsive `sizes` attribute
+
+Performance is measurement-driven; no premature optimization. Budgets are set only after a trustworthy baseline is established.
+
+## Fonts
+
+All 5 imported Manrope weights (400, 500, 600, 700, 800) are used in `src/index.css`. No unused weights to remove.
 
 ## Copyright and distribution
 

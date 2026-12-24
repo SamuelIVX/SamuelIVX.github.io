@@ -80,7 +80,7 @@ export default function Works() {
             <article className="project-slide" key={project.repo} aria-label={`${project.name}, project ${index + 1} of ${projects.length}`}>
               <div className="project-card">
                 <div className="project-visual">
-                  {project.image ? <img src={project.image} alt={`${project.name} preview`} width="1400" height="875" loading="lazy" /> : <Schedule />}
+                  {project.image ? <img src={project.image} alt={`${project.name} preview`} width="1400" height="875" loading="lazy" sizes="(max-width: 650px) 100vw, 50vw" /> : <Schedule />}
                 </div>
                 <div className="project-copy">
                   <p className="eyebrow">{project.kind}</p>
