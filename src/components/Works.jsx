@@ -90,7 +90,7 @@ export default function Works() {
                     {project.tech.map(tech => <li key={tech}>{tech}</li>)}
                   </ul>
                   <div className="project-links">
-                    <External href={`https://github.com/SamuelIVX/${project.repo}`} icon="code">Source code</External>
+                    <External href={project.source} icon="code">Source code</External>
                     {project.demo ? <External href={project.demo} icon="screen">Live demo</External> : null}
                   </div>
                 </div>

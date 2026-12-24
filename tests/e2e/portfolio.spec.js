@@ -30,9 +30,9 @@ test.describe('portfolio smoke suite', () => {
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   });
 
-  test('resume link points to the assets resume PDF', async ({ page }) => {
+  test('resume link points to the canonical resume PDF', async ({ page }) => {
     const resume = page.getByRole('link', { name: 'Resume' });
-    await expect(resume).toHaveAttribute('href', '/assets/resume.pdf');
+    await expect(resume).toHaveAttribute('href', '/resume.pdf');
   });
 
   test.describe('project carousel', () => {
