@@ -87,6 +87,14 @@ Performance is measurement-driven; no premature optimization. Budgets are set on
 
 All 5 imported Manrope weights (400, 500, 600, 700, 800) are used in `src/index.css`. No unused weights to remove.
 
+## Operational Quality (Phase D)
+
+- **Browser/AT matrix:** Chromium/Firefox/Safari desktop, iOS Safari, Android Chrome; AT: NVDA/VoiceOver/TalkBack. Rerun per release.
+- **Dependency/security health:** Renovate/Dependabot as configured; OSV alerts, gitleaks, CodeQL, dependency-review, SBOS; triage by reachability/severity.
+- **Content accuracy:** Review dates, links, resume, claims before each update (owner: Sam).
+- **Evidence tied to SHAs:** Regenerate spec/evidence per change; record commit SHA/URLs; keep archive current.
+- **Reassessment:** Reassess optional SEO/PWA/static fallback items against traffic/discoverability needs; annual/quarterly review.
+
 ## Copyright and distribution
 
 Copyright (c) 2026 Samuel Hernandez Balderas.
