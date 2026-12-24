@@ -323,6 +323,8 @@ const DotGrid = ({
       const ratio = Math.min(settingsRef.current.dpr ?? window.devicePixelRatio ?? 1, 2);
       const width = Math.max(1, Math.round(rect.width));
       const height = Math.max(1, Math.round(rect.height));
+      // Short-circuit: skip rebuild when rounded physical size/DPR unchanged
+      if (view.width === width && view.height === height && view.ratio === ratio) return;
       Object.assign(view, { width, height, left: rect.left, top: rect.top, ratio });
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
