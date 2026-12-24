@@ -43,12 +43,12 @@ npm run test:e2e
 
 ## Structure
 
-```
+```text
 src/
   components/   UI components (Hero, Works, Navbar, Experience, Honors, About, Contact, Footer, canvas/DotGrid)
   content/      portfolio.js — single source of truth for projects, experience, honors, contact
-  canvas/       DotGrid WebGL2 background renderer
-  ui/           Shared UI primitives (Icon, External, etc.)
+  components/canvas/   DotGrid WebGL2 background renderer
+  components/ui/   Shared UI primitives (Icon, External, etc.)
 public/
   resume.pdf    Canonical resume PDF
   projects/     Project thumbnail images

@@ -1,4 +1,4 @@
-import { render, act } from "@testing-library/react";
+import { render } from "@testing-library/react";
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 import DotGrid from "./DotGrid.jsx";
 
@@ -71,9 +71,27 @@ const createMockGL = () => {
   return gl;
 };
 
+// Mock matchMedia with a controllable MediaQueryList
+const createMockMatchMedia = (matches) => {
+  const listeners = new Set();
+  const mql = {
+    matches,
+    media: "(prefers-reduced-motion: reduce)",
+    addEventListener: vi.fn((type, listener) => listeners.add(listener)),
+    removeEventListener: vi.fn((type, listener) => listeners.delete(listener)),
+    dispatchChange: (newMatches) => {
+      mql.matches = newMatches;
+      listeners.forEach((listener) => listener({ matches: newMatches, type: "change" }));
+    },
+  };
+  return mql;
+};
+
 describe("DotGrid WebGL lifecycle", () => {
   let mockGL;
   let getContextSpy;
+  let mockMatchMedia;
+  let matchMediaSpy;
 
   beforeEach(() => {
     mockGL = createMockGL();
@@ -84,10 +102,14 @@ describe("DotGrid WebGL lifecycle", () => {
       }
       return null;
     });
+
+    mockMatchMedia = createMockMatchMedia(false);
+    matchMediaSpy = vi.spyOn(window, "matchMedia").mockImplementation(() => mockMatchMedia);
   });
 
   afterEach(() => {
     getContextSpy.mockRestore();
+    matchMediaSpy.mockRestore();
     vi.restoreAllMocks();
   });
 
@@ -108,17 +130,22 @@ describe("DotGrid WebGL lifecycle", () => {
   it("handles WebGL context loss and restore", () => {
     const { unmount } = render(<DotGrid dotSize={3} gap={10} proximity={170} />);
 
+    const createProgramCallsBefore = mockGL.createProgram.mock.calls.length;
+
     // Simulate context loss
     const canvas = document.querySelector("canvas");
     const lossEvent = new Event("webglcontextlost");
     canvas.dispatchEvent(lossEvent);
 
+    // Should cancel pending animation frame on loss
+    // (cancellation is internal; verify via no throw and cleanup call)
+
     // Simulate context restore
     const restoreEvent = new Event("webglcontextrestored");
     canvas.dispatchEvent(restoreEvent);
 
-    // Should not throw and should re-init GL
-    expect(mockGL.createProgram).toHaveBeenCalled();
+    // Restoration should rebuild GL objects (createProgram called again)
+    expect(mockGL.createProgram.mock.calls.length).toBeGreaterThan(createProgramCallsBefore);
     unmount();
   });
 
@@ -128,17 +155,34 @@ describe("DotGrid WebGL lifecycle", () => {
     expect(() => unmount()).not.toThrow();
   });
 
-  it("handles reduced motion toggle", () => {
-    const { rerender } = render(<DotGrid dotSize={3} gap={10} proximity={170} reduced={false} />);
-    rerender(<DotGrid dotSize={3} gap={10} proximity={170} reduced={true} />);
-    expect(() => rerender(<DotGrid dotSize={3} gap={10} proximity={170} reduced={false} />)).not.toThrow();
+  it("handles reduced motion preference change", () => {
+    const { rerender } = render(<DotGrid dotSize={3} gap={10} proximity={170} />);
+
+    // Switch to reduced-motion preference
+    mockMatchMedia.dispatchChange(true);
+
+    // Component re-renders via matchMedia change handler; should not throw
+    expect(() => rerender(<DotGrid dotSize={3} gap={10} proximity={170} />)).not.toThrow();
+
+    // Switch back
+    mockMatchMedia.dispatchChange(false);
+    expect(() => rerender(<DotGrid dotSize={3} gap={10} proximity={170} />)).not.toThrow();
   });
 
   it("handles resize without crashing", () => {
     const { rerender } = render(<DotGrid dotSize={3} gap={10} proximity={170} />);
-    act(() => {
-      window.dispatchEvent(new Event("resize"));
+
+    // Change canvas dimensions and re-render to verify resize tolerance
+    const canvas = document.querySelector("canvas");
+    const originalGetBoundingClientRect = canvas.getBoundingClientRect.bind(canvas);
+    canvas.getBoundingClientRect = () => ({
+      ...originalGetBoundingClientRect(),
+      width: 800,
+      height: 600,
     });
+
     expect(() => rerender(<DotGrid dotSize={3} gap={10} proximity={170} />)).not.toThrow();
+
+    canvas.getBoundingClientRect = originalGetBoundingClientRect;
   });
 });

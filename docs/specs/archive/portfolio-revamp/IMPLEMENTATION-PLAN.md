@@ -1,6 +1,6 @@
 # Portfolio implementation plan and skill register
 
-**Status: implementation checklist complete; release checklist complete.** Phases 00–06 were implemented and merged through PR #285–#287 and refined in PR #309. Phase A release correctness gates (PR #345–#347) are merged: ESLint deploy gate, link-checker policy, deploy revision verification, Playwright e2e harness, framer-motion dependency, DotGrid WebGL context restore. The CSS budget (25.79 kB gzip vs 15 KiB cap) remains unmet with no approved amendment; treat as measurement item, not a blocker.
+**Status: implementation checklist complete; release clearance incomplete.** Phases 00–06 merged through PR #285–#287 and refined in PR #309. Phase A gates merged through PR #345–#347. CSS budget (25.79 kB gzip vs 15 KiB cap) unmet; no approved amendment.
 
 Current verification is in the [production closeout evidence](../../evidence/portfolio-revamp/README.md#production-closeout-2026-12-22). The checked
 phases and phase-time Node/tool notes below are the historical execution record; the prototype archive remains the
