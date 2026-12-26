@@ -15,7 +15,7 @@
     "labels": [
         "dependencies"
     ],
-    "dependencyDashboard": true,
+    "dependencyDashboard": {"enabled": true},
     "enabledManagers": [
         "npm",
         "github-actions",
