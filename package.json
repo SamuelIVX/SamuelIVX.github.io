@@ -16,7 +16,7 @@
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
-    "@fontsource/manrope": "^5.3.0",
+    "@fontsource/manrope": "^6.0.0",
     "framer-motion": "^15.0.0",
     "motion": "^15.0.0",
     "prop-types": "^15.8.1",
